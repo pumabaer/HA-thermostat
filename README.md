@@ -1,60 +1,95 @@
-# HA-thermostat
+# Better Thermostat TRV Card
 
-Lovelace-Karte für [Better Thermostat](https://github.com/KartoffelToby/better_thermostat).
-Sie zeigt die originale Karte unverändert an und ergänzt darunter je
-Heizkörperthermostat **Temperatur** und **Ventilposition**. Es werden keine
-zusätzlichen Helfer oder Sensoren benötigt.
+[![Release](https://img.shields.io/github/v/release/pumabaer/HA-thermostat)](https://github.com/pumabaer/HA-thermostat/releases)
 
-Voraussetzung: [better-thermostat-ui-card](https://github.com/KartoffelToby/better-thermostat-ui-card)
-ist installiert (getestet mit 3.4.0).
+Erweitert die Klimakarte von [Better Thermostat](https://github.com/KartoffelToby/better_thermostat)
+um **Temperatur und Ventilposition jedes Heizkörperthermostats** – für einen oder mehrere Heizkörper pro Raum.
+
+![Vorschau mit Beispielwerten](images/preview.png)
+
+## Funktionen
+
+- **Originalkarte bleibt erhalten:** Bedienung, Aussehen und alle Optionen sind unverändert, die neuen Werte stehen darunter.
+- **Automatische Erkennung:** Die Thermostate eines Raums werden aus der Better-Thermostat-Entität gelesen.
+- **Ventil auf einen Blick:** Das Symbol ist farbig, sobald das Ventil geöffnet ist.
+- **Details per Tipp:** Ein Tipp auf einen Wert öffnet die zugehörige Entität.
+- **Keine Helfer nötig:** Es müssen keine zusätzlichen Sensoren angelegt werden.
+
+## Voraussetzungen
+
+- [Better Thermostat](https://github.com/KartoffelToby/better_thermostat)
+- [Better Thermostat UI Card](https://github.com/KartoffelToby/better-thermostat-ui-card) (getestet mit 3.4.0)
 
 ## Installation
 
-**Marketplace / HACS:** `https://github.com/pumabaer/HA-thermostat` als
-benutzerdefiniertes Repository (Typ *Dashboard*) hinzufügen und installieren.
-Das Repository muss dafür öffentlich sein.
+### Marketplace / HACS
 
-**Manuell:** `dist/better-thermostat-trv-card.js` nach `/config/www/` kopieren und
-als Dashboard-Ressource (`/local/better-thermostat-trv-card.js?v=1`,
-*JavaScript-Modul*) eintragen. Nach jeder Änderung der Datei `v` hochzählen,
-sonst bleibt die alte Version im Cache.
+1. `https://github.com/pumabaer/HA-thermostat` als benutzerdefiniertes Repository vom Typ *Dashboard* hinzufügen.
+2. **Better Thermostat TRV Card** installieren.
+3. Den Browser neu laden.
+
+### Manuell
+
+1. `better-thermostat-trv-card.js` aus dem Ordner `dist` nach `/config/www/` kopieren.
+2. `/local/better-thermostat-trv-card.js?v=1` als Dashboard-Ressource vom Typ *JavaScript-Modul* eintragen.
+   Nach einem Update die Zahl hinter `v=` erhöhen, damit der Browser die neue Version lädt.
 
 ## Konfiguration
 
-In der bestehenden Karte den `type` ändern und eine Zeile mehr Höhe geben:
+In einer vorhandenen Better-Thermostat-Karte genügt es, den `type` zu ändern und eine Zeile mehr Höhe zu geben:
+
 ```yaml
 type: custom:better-thermostat-trv-card
 entity: climate.wohnzimmer
+name: Wohnzimmer
 grid_options:
   columns: 12
   rows: 7
-# alle übrigen Optionen der Originalkarte bleiben unverändert
 ```
 
-## Thermostate
+### Optionen
 
-Die Thermostate werden aus den Attributen der Better-Thermostat-Entität gelesen,
-die Ventilposition aus einer Entität desselben Geräts (`*_ventilstatus`,
-`*_valve_position`, `*_pi_heating_demand`, `*_valve_opening_degree` u. a.).
-Gibt es keine, wird der von Better Thermostat vorgegebene Wert angezeigt.
+Zusätzlich zu allen Optionen der Originalkarte:
 
-Bei Bedarf lässt sich alles von Hand festlegen:
+| Option | Bedeutung | Standard |
+|---|---|---|
+| `trvs` | Liste der angezeigten Thermostate | automatisch erkannt |
+| `trvs[].entity` | Klima-Entität des Thermostats | erforderlich |
+| `trvs[].name` | Angezeigter Name | Name der Entität ohne „Thermostat“ |
+| `trvs[].temperature` | Sensor für die Temperatur | `current_temperature` des Thermostats |
+| `trvs[].valve` | Entität für die Ventilposition in % | automatisch erkannt |
 
 ```yaml
+type: custom:better-thermostat-trv-card
+entity: climate.wohnzimmer
 trvs:
   - entity: climate.thermostat_links
-    name: Links                              # optional
-    temperature: sensor.heizkoerper_links    # optional
-    valve: sensor.thermostat_links_ventil    # optional
+    name: Links
+  - entity: climate.thermostat_rechts
+    name: Rechts
+    valve: sensor.thermostat_rechts_ventil
 ```
 
-## Hinweis zur Temperatur
+### Erkennung der Ventilposition
 
-Angezeigt wird, was das Thermostat meldet. Bekommt es die Raumtemperatur von einem
-externen Fühler (Sonoff TRVZB mit `temperature_sensor_select: remote_temperature`),
-meldet es diesen Wert zurück und nicht die am Heizkörper gemessene Temperatur.
+Gesucht wird unter den Entitäten desselben Geräts, in dieser Reihenfolge:
 
-## Release
+1. gemeldete Position, z. B. `sensor.*_valve_position` oder `sensor.*_ventilstatus`
+2. Heizanforderung: `sensor.*_pi_heating_demand`
+3. eingestellte Öffnung: `number.*_valve_opening_degree`
 
-`CARD_VERSION` in der Karte erhöhen und nach `main` pushen. Die GitHub Action legt
-das Release mit dieser Version an.
+Ist keine davon vorhanden, zeigt die Karte den von Better Thermostat vorgegebenen Wert.
+
+## Häufige Fragen
+
+**Warum zeigen Thermostat und Raum dieselbe Temperatur?**
+Die Karte zeigt, was das Thermostat meldet. Nutzt es einen externen Raumfühler, meldet es dessen Wert zurück
+und nicht die eigene Messung am Heizkörper. Das betrifft z. B. den Sonoff TRVZB mit der Einstellung `remote_temperature`.
+
+**Warum steht dort „–“?**
+Die Entität ist nicht verfügbar oder liefert keinen Zahlenwert.
+
+## Danke
+
+Diese Karte baut auf der [Better Thermostat UI Card](https://github.com/KartoffelToby/better-thermostat-ui-card)
+von [KartoffelToby](https://github.com/KartoffelToby) auf und benötigt sie zur Anzeige.
