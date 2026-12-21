@@ -10,12 +10,18 @@ ist installiert (getestet mit 3.4.0).
 
 ## Installation
 
-1. `dist/better-thermostat-trv-card.js` nach `/config/www/` kopieren.
-2. Unter Einstellungen → Dashboards → Ressourcen hinzufügen:
-   `/local/better-thermostat-trv-card.js?v=1`, Typ „JavaScript-Modul“.
-   Nach jeder Änderung der Datei `v` hochzählen, sonst bleibt die alte Version im Cache.
-3. In der bestehenden Karte den `type` ändern und eine Zeile mehr Höhe geben:
+**Marketplace / HACS:** `https://github.com/pumabaer/HA-thermostat` als
+benutzerdefiniertes Repository (Typ *Dashboard*) hinzufügen und installieren.
+Das Repository muss dafür öffentlich sein.
 
+**Manuell:** `dist/better-thermostat-trv-card.js` nach `/config/www/` kopieren und
+als Dashboard-Ressource (`/local/better-thermostat-trv-card.js?v=1`,
+*JavaScript-Modul*) eintragen. Nach jeder Änderung der Datei `v` hochzählen,
+sonst bleibt die alte Version im Cache.
+
+## Konfiguration
+
+In der bestehenden Karte den `type` ändern und eine Zeile mehr Höhe geben:
 ```yaml
 type: custom:better-thermostat-trv-card
 entity: climate.wohnzimmer
@@ -47,3 +53,8 @@ trvs:
 Angezeigt wird, was das Thermostat meldet. Bekommt es die Raumtemperatur von einem
 externen Fühler (Sonoff TRVZB mit `temperature_sensor_select: remote_temperature`),
 meldet es diesen Wert zurück und nicht die am Heizkörper gemessene Temperatur.
+
+## Release
+
+`CARD_VERSION` in der Karte erhöhen und nach `main` pushen. Die GitHub Action legt
+das Release mit dieser Version an.

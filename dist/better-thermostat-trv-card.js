@@ -5,6 +5,7 @@
  * darunter je Heizkörperthermostat Temperatur und Ventilposition an.
  * Alle Optionen der Originalkarte werden unverändert durchgereicht.
  */
+const CARD_VERSION = "2026.12.0";
 const BASE_CARD = "better-thermostat-normal-climate-card";
 const CARD = "better-thermostat-trv-card";
 
@@ -258,6 +259,7 @@ class BetterThermostatTrvCard extends HTMLElement {
 }
 
 if (!customElements.get(CARD)) {
+  console.info(`Better Thermostat TRV Card ${CARD_VERSION}`);
   customElements.define(CARD, BetterThermostatTrvCard);
   window.customCards = window.customCards || [];
   window.customCards.push({
