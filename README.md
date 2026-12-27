@@ -25,9 +25,17 @@ The thermostats of a room are detected automatically, no additional helpers or s
 
 Requires the [Better Thermostat UI Card](https://github.com/KartoffelToby/better-thermostat-ui-card) (tested with 3.4.0).
 
+<!-- ha-marketplace:exclude-start -->
+
+[![Open in the Marketplace of your Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pumabaer&repository=HA-thermostat&category=plugin)
+
+The Marketplace needs a connection to GitHub as long as this repository is not in the catalog.
+
 **Marketplace / HACS:** add `https://github.com/pumabaer/HA-thermostat` as a custom repository (type *Dashboard*) and install it.
 
 **Manual:** copy `dist/better-thermostat-trv-card.js` to `/config/www/` and add it as a dashboard resource (`/local/better-thermostat-trv-card.js`, *JavaScript module*).
+
+<!-- ha-marketplace:exclude-end -->
 
 ### Configuration
 
@@ -115,9 +123,17 @@ Die Thermostate eines Raums werden automatisch erkannt, zusätzliche Helfer oder
 
 Benötigt die [Better Thermostat UI Card](https://github.com/KartoffelToby/better-thermostat-ui-card) (getestet mit 3.4.0).
 
+<!-- ha-marketplace:exclude-start -->
+
+[![Im Marketplace deines Home Assistant öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pumabaer&repository=HA-thermostat&category=plugin)
+
+Der Marketplace braucht eine Verbindung zu GitHub, solange dieses Repository nicht im Katalog steht.
+
 **Marketplace / HACS:** `https://github.com/pumabaer/HA-thermostat` als benutzerdefiniertes Repository (Typ *Dashboard*) hinzufügen und installieren.
 
 **Manuell:** `dist/better-thermostat-trv-card.js` nach `/config/www/` kopieren und als Dashboard-Ressource (`/local/better-thermostat-trv-card.js`, *JavaScript-Modul*) eintragen.
+
+<!-- ha-marketplace:exclude-end -->
 
 ### Konfiguration
 
